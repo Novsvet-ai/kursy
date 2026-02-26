@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>НОВЫЙСВЕТ LMS</title>
+  <link rel="icon" href="img/logo-bw.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="img/logo.jpg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1a2744">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- LOGIN -->
+  <div id="loginPage" class="login-page">
+    <div class="login-card">
+      <div class="login-logo">
+        <img src="img/logo.jpg" alt="НОВЫЙСВЕТ" class="login-logo-img">
+      </div>
+      <h1 class="login-title">НОВЫЙСВЕТ</h1>
+      <p class="login-subtitle">Корпоративная система обучения</p>
+      <form id="loginForm" autocomplete="off">
+        <div class="form-group"><label class="form-label">Логин</label><input class="form-input" id="loginInput" placeholder="например: salim" autocomplete="username"></div>
+        <div class="form-group"><label class="form-label">Пароль</label><input class="form-input" id="loginPassword" type="password" placeholder="Введите пароль" autocomplete="current-password"></div>
+        <div class="login-error" id="loginError"></div>
+        <button class="btn btn-accent login-btn" id="loginBtn" type="submit">Войти</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="appPage" class="app-layout" style="display:none">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <img src="img/logo-bw.jpg" alt="" class="sidebar-logo">
+        <span class="sidebar-brand">НОВЫЙСВЕТ</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Обучение</div>
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">📊</span>Дашборд</button>
+        <button class="nav-item" data-page="catalog"><span class="nav-icon">📚</span>Каталог курсов</button>
+        <button class="nav-item" data-page="my-learning"><span class="nav-icon">🎓</span>Моё обучение</button>
+        <button class="nav-item" data-page="employees"><span class="nav-icon">👥</span>Аналитика</button>
+        <div id="adminNavSection" style="display:none">
+          <div class="nav-section-label" style="margin-top:12px">Администрирование</div>
+          <button class="nav-item" data-page="admin-courses"><span class="nav-icon">⚙️</span>Курсы</button>
+          <button class="nav-item" data-page="admin-users"><span class="nav-icon">👤</span>Пользователи</button>
+          <button class="nav-item" data-page="admin-divisions"><span class="nav-icon">🏢</span>Подразделения</button>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar" id="footerAvatar">СА</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="footerName">—</div>
+            <div class="sidebar-user-role" id="footerEmail">—</div>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm" id="logoutBtn" style="width:100%;margin-top:8px">Выйти</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main id="main" class="main-content">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <h1 class="page-title" id="pageTitle">Дашборд</h1>
+        <div class="topbar-right">
+          <button class="nav-item nav-profile" data-page="profile"><span class="nav-icon">👤</span>Профиль</button>
+        </div>
+      </header>
+
+      <div class="content-area">
+        <!-- DASHBOARD -->
+        <div id="page-dashboard" class="page active">
+          <div class="stats-grid" id="dashStats"></div>
+          <div class="dashboard-grid">
+            <div class="card chart-section">
+              <div class="card-header"><span class="card-title">📈 Завершения по месяцам</span></div>
+              <div class="bar-chart" id="barChart"></div>
+            </div>
+            <div class="card dept-section">
+              <div class="card-header"><span class="card-title">🏢 Прогресс по отделам</span></div>
+              <div id="deptProgress"></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <div class="card-header"><span class="card-title">📚 Курсы</span></div>
+            <div class="table-wrap"><table><thead><tr><th>Курс</th><th>Отдел</th><th>Уровень</th><th>Прогресс</th><th>Балл</th></tr></thead><tbody id="dashCourses"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- CATALOG -->
+        <div id="page-catalog" class="page">
+          <div id="catalogFilters"></div>
+          <div class="catalog-grid" id="catalogGrid"></div>
+        </div>
+
+        <!-- COURSE DETAIL -->
+        <div id="page-course-detail" class="page"></div>
+
+        <!-- LESSON -->
+        <div id="page-lesson" class="page"></div>
+
+        <!-- QUIZ -->
+        <div id="page-quiz" class="page"></div>
+
+        <!-- MY LEARNING -->
+        <div id="page-my-learning" class="page"></div>
+
+        <!-- EMPLOYEES -->
+        <div id="page-employees" class="page">
+          <div id="empFilters"></div>
+          <div class="card" style="margin-top:12px">
+            <div class="card-header"><span class="card-title">👥 Сотрудники</span><button class="btn btn-outline btn-sm" onclick="exportCSV()">📥 CSV</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Сотрудник</th><th>Отдел</th><th>Курсы</th><th>Прогресс</th><th>Балл</th><th>Статус</th></tr></thead><tbody id="empTable"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- PROFILE -->
+        <div id="page-profile" class="page"></div>
+
+        <!-- ADMIN COURSES -->
+        <div id="page-admin-courses" class="page">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title" id="coursesCount">Курсы</span>
+              <button class="btn btn-accent" onclick="openCourseModal()">+ Новый курс</button>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>Курс</th><th>Отдел</th><th>Уровень</th><th>Уроков</th><th>Записаны</th><th>Действия</th></tr></thead><tbody id="adminCoursesTable"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- ADMIN USERS -->
+        <div id="page-admin-users" class="page">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title" id="usersCount">Пользователи</span>
+              <button class="btn btn-accent" onclick="openUserModal()">+ Новый</button>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>Пользователь</th><th>Отдел</th><th>Роль</th><th>Курсы</th><th>Статус</th><th>Действия</th></tr></thead><tbody id="adminUsersTable"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- ADMIN DIVISIONS -->
+        <div id="page-admin-divisions" class="page"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="overlay" id="overlay1"><div class="modal" id="modal1"></div></div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
